@@ -1,12 +1,12 @@
 (function () {
   "use strict";
-  var KEY = "52shuku-arsip-reddit-theme";
+  var KEY = "52shuku-arsip-pro-theme";
   var html = document.documentElement;
   var current = document.currentScript;
   var base = current ? new URL("../", current.src) : new URL("./", location.href);
   var theme = "light";
   var generated = document.createElement("style");
-  generated.id = "reddit-generated-theme";
+  generated.id = "pro-generated-theme";
   var manual = null;
   var queued = false;
   var adopted=null, manualAdopted=null;
@@ -23,15 +23,15 @@
 
   function apply(value) {
     theme = value === "dark" ? "dark" : "light";
-    html.setAttribute("data-rd-theme", theme);
+    html.setAttribute("data-pro-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
       meta = document.createElement("meta");
       meta.name = "theme-color";
       document.head.appendChild(meta);
     }
-    meta.content = theme === "dark" ? "#1A1A1B" : "#FFFFFF";
-    var btn = document.getElementById("rd-toggle");
+    meta.content = theme === "dark" ? "#0B1120" : "#FFFFFF";
+    var btn = document.getElementById("pro-toggle");
     if (btn) {
       var label = theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap";
       btn.innerHTML = theme === "dark" ? sun : moon;
@@ -56,9 +56,9 @@
   }
   function scope(s) {
     return splitSelectors(s).map(function (x) {
-      if (/^html\b/.test(x)) return "html[data-rd-theme]" + x.slice(4);
-      if (/^:root\b/.test(x)) return "html[data-rd-theme]" + x.slice(5);
-      return "html[data-rd-theme] " + x;
+      if (/^html\b/.test(x)) return "html[data-pro-theme]" + x.slice(4);
+      if (/^:root\b/.test(x)) return "html[data-pro-theme]" + x.slice(5);
+      return "html[data-pro-theme] " + x;
     }).join(",");
   }
   var COVER = /\.(?:bk|fv)-(?:cover|spine|shine|ct|ca|cg|ribbon)(?:\b|$)/;
@@ -80,7 +80,7 @@
   }
   function light(c) { return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255; }
   function hex(c) { return c.slice(0,3).map(function(n){return ("0"+Math.round(n).toString(16)).slice(-2);}).join(""); }
-  function V(n) { return "var(--rd-" + n + ")"; }
+  function V(n) { return "var(--pro-" + n + ")"; }
 
   function convert(rule) {
     var sel = rule.selectorText;
@@ -170,7 +170,7 @@
       var radius = parseFloat(st.borderRadius);
       if (radius >= 14) add("border-radius","12px");
     }
-    if (st.fontFamily && /\.(?:dp|bk|fv|sm)-/.test(sel)) add("font-family", '"IBM Plex Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif');
+    if (st.fontFamily) add("font-family", 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif');
     if (st.textShadow && st.textShadow !== "none") add("text-shadow","none");
     return d.length ? scope(sel) + "{" + d.join(";") + "}" : "";
   }
@@ -197,7 +197,7 @@
     }
     for (var i=0;i<document.styleSheets.length;i++) {
       var sh=document.styleSheets[i], owner=sh.ownerNode;
-      if(owner===generated || (owner && owner.id && owner.id.indexOf("reddit-")===0)) continue;
+      if(owner===generated || (owner && owner.id && owner.id.indexOf("pro-")===0)) continue;
       try { walk(sh.cssRules); } catch(e) {}
     }
     var text=out.join("\n");
@@ -235,7 +235,7 @@
     input.dispatchEvent(new Event("change",{bubbles:true}));
   }
   function reveal(input) {
-    var header=document.getElementById("rd-header");
+    var header=document.getElementById("pro-header");
     var hh=header ? header.getBoundingClientRect().height : 0;
     var top=input.getBoundingClientRect().top;
     if(top < hh+8 || top > window.innerHeight-100) {
@@ -254,31 +254,31 @@
       ["52shuku/cari-novel-mirip.html","Novel mirip",rel==="52shuku/cari-novel-mirip.html"]
     ];
     var header=document.createElement("header");
-    header.id="rd-header";
+    header.id="pro-header";
     header.innerHTML=
-      '<div class="rd-bar">'+
-        '<a class="rd-brand" href="'+new URL("index.html",base).href+'" aria-label="52shuku Arsip — beranda">'+
-          '<img src="'+new URL("favicon.svg?v=rd1",base).href+'" alt="" width="36" height="36">'+
+      '<div class="pro-bar">'+
+        '<a class="pro-brand" href="'+new URL("index.html",base).href+'" aria-label="52shuku Arsip — beranda">'+
+          '<img src="'+new URL("favicon.svg?v=pro1",base).href+'" alt="" width="36" height="36">'+
           '<span>52shuku <b>Arsip</b></span></a>'+
-        '<form class="rd-search" role="search" id="rd-form">'+
-          '<input id="rd-query" type="search" placeholder="Cari" aria-label="Cari di halaman ini" autocomplete="off">'+
+        '<form class="pro-search" role="search" id="pro-form">'+
+          '<input id="pro-query" type="search" placeholder="Cari" aria-label="Cari di halaman ini" autocomplete="off">'+
           '<button type="submit" aria-label="Cari" title="Cari">'+svg('<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>')+'</button>'+
         '</form>'+
-        '<a class="rd-home" href="'+new URL("index.html",base).href+'" aria-label="Beranda" title="Beranda">'+svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>')+'</a>'+
-        '<button type="button" id="rd-toggle" aria-label="Aktifkan mode gelap"></button>'+
+        '<a class="pro-home" href="'+new URL("index.html",base).href+'" aria-label="Beranda" title="Beranda">'+svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>')+'</a>'+
+        '<button type="button" id="pro-toggle" aria-label="Aktifkan mode gelap"></button>'+
       '</div>'+
-      '<nav class="rd-nav" aria-label="Navigasi koleksi">'+
+      '<nav class="pro-nav" aria-label="Navigasi koleksi">'+
         links.map(function(l){return '<a href="'+new URL(l[0],base).href+'"'+(l[2]?' class="active" aria-current="page"':'')+'>'+l[1]+'</a>';}).join("")+
       '</nav>';
     document.body.insertBefore(header,document.body.firstChild);
     apply(theme);
 
-    document.getElementById("rd-toggle").addEventListener("click",function(){
+    document.getElementById("pro-toggle").addEventListener("click",function(){
       var next=theme==="dark"?"light":"dark";
       try{localStorage.setItem(KEY,next);}catch(e){}
       apply(next);
     });
-    var query=document.getElementById("rd-query");
+    var query=document.getElementById("pro-query");
     var catalog=rel==="52shuku/beranda.html" || rel==="baihe-link/beranda.html";
     function searchElsewhere(value) {
       var target=rel.indexOf("baihe-link/")===0 ? "baihe-link/rak-01.html" :
@@ -291,7 +291,7 @@
       var input=localInput();
       if(input && rel!=="52shuku/cari-novel-mirip.html") setValue(input,query.value);
     });
-    document.getElementById("rd-form").addEventListener("submit",function(e){
+    document.getElementById("pro-form").addEventListener("submit",function(e){
       e.preventDefault();
       var input=localInput();
       if(!input){searchElsewhere(query.value);return;}
@@ -312,13 +312,13 @@
     });
 
     function updateSize(){
-      html.style.setProperty("--rd-header",Math.ceil(header.getBoundingClientRect().height)+"px");
+      html.style.setProperty("--pro-header",Math.ceil(header.getBoundingClientRect().height)+"px");
     }
     updateSize();
     if(window.ResizeObserver)new ResizeObserver(updateSize).observe(header);
     window.addEventListener("resize",updateSize);
 
-    var link=document.getElementById("reddit-theme");
+    var link=document.getElementById("pro-theme");
     if(link){manual=link;}
     rebuild();
     var observer=new MutationObserver(function(records){
@@ -357,7 +357,7 @@
   }
   window.addEventListener("storage",function(e){if(e.key===KEY || e.key===null)apply(read());});
   window.addEventListener("pageshow",function(){apply(read());});
-  window.addEventListener("load",function(){if(document.getElementById("rd-header"))rebuild();});
+  window.addEventListener("load",function(){if(document.getElementById("pro-header"))rebuild();});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);
   else mount();
 })();
