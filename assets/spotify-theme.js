@@ -1,18 +1,18 @@
 (function () {
   "use strict";
-  var KEY = "52shuku-arsip-reddit-theme";
+  var KEY = "52shuku-arsip-spotify-theme";
   var html = document.documentElement;
   var current = document.currentScript;
   var base = current ? new URL("../", current.src) : new URL("./", location.href);
-  var theme = "light";
+  var theme = "dark";
   var generated = document.createElement("style");
-  generated.id = "reddit-generated-theme";
+  generated.id = "spotify-generated-theme";
   var manual = null;
   var queued = false;
   var adopted=null, manualAdopted=null;
 
   function read() {
-    try { return localStorage.getItem(KEY) === "dark" ? "dark" : "light"; }
+    try { return localStorage.getItem(KEY) === "light" ? "light" : "dark"; }
     catch (e) { return theme; }
   }
   function svg(paths) {
@@ -22,16 +22,16 @@
   var sun = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
 
   function apply(value) {
-    theme = value === "dark" ? "dark" : "light";
-    html.setAttribute("data-rd-theme", theme);
+    theme = value === "light" ? "light" : "dark";
+    html.setAttribute("data-sp-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
       meta = document.createElement("meta");
       meta.name = "theme-color";
       document.head.appendChild(meta);
     }
-    meta.content = theme === "dark" ? "#1A1A1B" : "#FFFFFF";
-    var btn = document.getElementById("rd-toggle");
+    meta.content = theme === "dark" ? "#000000" : "#FFFFFF";
+    var btn = document.getElementById("sp-toggle");
     if (btn) {
       var label = theme === "dark" ? "Aktifkan mode terang" : "Aktifkan mode gelap";
       btn.innerHTML = theme === "dark" ? sun : moon;
@@ -56,9 +56,9 @@
   }
   function scope(s) {
     return splitSelectors(s).map(function (x) {
-      if (/^html\b/.test(x)) return "html[data-rd-theme]" + x.slice(4);
-      if (/^:root\b/.test(x)) return "html[data-rd-theme]" + x.slice(5);
-      return "html[data-rd-theme] " + x;
+      if (/^html\b/.test(x)) return "html[data-sp-theme]" + x.slice(4);
+      if (/^:root\b/.test(x)) return "html[data-sp-theme]" + x.slice(5);
+      return "html[data-sp-theme] " + x;
     }).join(",");
   }
   var COVER = /\.(?:bk|fv)-(?:cover|spine|shine|ct|ca|cg|ribbon)(?:\b|$)/;
@@ -80,7 +80,7 @@
   }
   function light(c) { return (0.2126*c[0]+0.7152*c[1]+0.0722*c[2])/255; }
   function hex(c) { return c.slice(0,3).map(function(n){return ("0"+Math.round(n).toString(16)).slice(-2);}).join(""); }
-  function V(n) { return "var(--rd-" + n + ")"; }
+  function V(n) { return "var(--sp-" + n + ")"; }
 
   function convert(rule) {
     var sel = rule.selectorText;
@@ -170,7 +170,7 @@
       var radius = parseFloat(st.borderRadius);
       if (radius >= 14) add("border-radius","12px");
     }
-    if (st.fontFamily && /\.(?:dp|bk|fv|sm)-/.test(sel)) add("font-family", '"IBM Plex Sans", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif');
+    if (st.fontFamily) add("font-family", 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif');
     if (st.textShadow && st.textShadow !== "none") add("text-shadow","none");
     return d.length ? scope(sel) + "{" + d.join(";") + "}" : "";
   }
@@ -197,7 +197,7 @@
     }
     for (var i=0;i<document.styleSheets.length;i++) {
       var sh=document.styleSheets[i], owner=sh.ownerNode;
-      if(owner===generated || (owner && owner.id && owner.id.indexOf("reddit-")===0)) continue;
+      if(owner===generated || (owner && owner.id && owner.id.indexOf("spotify-")===0)) continue;
       try { walk(sh.cssRules); } catch(e) {}
     }
     var text=out.join("\n");
@@ -235,7 +235,7 @@
     input.dispatchEvent(new Event("change",{bubbles:true}));
   }
   function reveal(input) {
-    var header=document.getElementById("rd-header");
+    var header=document.getElementById("sp-header");
     var hh=header ? header.getBoundingClientRect().height : 0;
     var top=input.getBoundingClientRect().top;
     if(top < hh+8 || top > window.innerHeight-100) {
@@ -254,31 +254,31 @@
       ["52shuku/cari-novel-mirip.html","Novel mirip",rel==="52shuku/cari-novel-mirip.html"]
     ];
     var header=document.createElement("header");
-    header.id="rd-header";
+    header.id="sp-header";
     header.innerHTML=
-      '<div class="rd-bar">'+
-        '<a class="rd-brand" href="'+new URL("index.html",base).href+'" aria-label="52shuku Arsip — beranda">'+
-          '<img src="'+new URL("favicon.svg?v=rd1",base).href+'" alt="" width="36" height="36">'+
+      '<div class="sp-bar">'+
+        '<a class="sp-brand" href="'+new URL("index.html",base).href+'" aria-label="52shuku Arsip — beranda">'+
+          '<img src="'+new URL("favicon.svg?v=sp1",base).href+'" alt="" width="36" height="36">'+
           '<span>52shuku <b>Arsip</b></span></a>'+
-        '<form class="rd-search" role="search" id="rd-form">'+
-          '<input id="rd-query" type="search" placeholder="Cari" aria-label="Cari di halaman ini" autocomplete="off">'+
+        '<form class="sp-search" role="search" id="sp-form">'+
+          '<input id="sp-query" type="search" placeholder="Cari" aria-label="Cari di halaman ini" autocomplete="off">'+
           '<button type="submit" aria-label="Cari" title="Cari">'+svg('<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>')+'</button>'+
         '</form>'+
-        '<a class="rd-home" href="'+new URL("index.html",base).href+'" aria-label="Beranda" title="Beranda">'+svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>')+'</a>'+
-        '<button type="button" id="rd-toggle" aria-label="Aktifkan mode gelap"></button>'+
+        '<a class="sp-home" href="'+new URL("index.html",base).href+'" aria-label="Beranda" title="Beranda">'+svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>')+'</a>'+
+        '<button type="button" id="sp-toggle" aria-label="Aktifkan mode gelap"></button>'+
       '</div>'+
-      '<nav class="rd-nav" aria-label="Navigasi koleksi">'+
+      '<nav class="sp-nav" aria-label="Navigasi koleksi">'+
         links.map(function(l){return '<a href="'+new URL(l[0],base).href+'"'+(l[2]?' class="active" aria-current="page"':'')+'>'+l[1]+'</a>';}).join("")+
       '</nav>';
     document.body.insertBefore(header,document.body.firstChild);
     apply(theme);
 
-    document.getElementById("rd-toggle").addEventListener("click",function(){
+    document.getElementById("sp-toggle").addEventListener("click",function(){
       var next=theme==="dark"?"light":"dark";
       try{localStorage.setItem(KEY,next);}catch(e){}
       apply(next);
     });
-    var query=document.getElementById("rd-query");
+    var query=document.getElementById("sp-query");
     var catalog=rel==="52shuku/beranda.html" || rel==="baihe-link/beranda.html";
     function searchElsewhere(value) {
       var target=rel.indexOf("baihe-link/")===0 ? "baihe-link/rak-01.html" :
@@ -291,7 +291,7 @@
       var input=localInput();
       if(input && rel!=="52shuku/cari-novel-mirip.html") setValue(input,query.value);
     });
-    document.getElementById("rd-form").addEventListener("submit",function(e){
+    document.getElementById("sp-form").addEventListener("submit",function(e){
       e.preventDefault();
       var input=localInput();
       if(!input){searchElsewhere(query.value);return;}
@@ -312,13 +312,13 @@
     });
 
     function updateSize(){
-      html.style.setProperty("--rd-header",Math.ceil(header.getBoundingClientRect().height)+"px");
+      html.style.setProperty("--sp-header",Math.ceil(header.getBoundingClientRect().height)+"px");
     }
     updateSize();
     if(window.ResizeObserver)new ResizeObserver(updateSize).observe(header);
     window.addEventListener("resize",updateSize);
 
-    var link=document.getElementById("reddit-theme");
+    var link=document.getElementById("spotify-theme");
     if(link){manual=link;}
     rebuild();
     var observer=new MutationObserver(function(records){
@@ -357,7 +357,7 @@
   }
   window.addEventListener("storage",function(e){if(e.key===KEY || e.key===null)apply(read());});
   window.addEventListener("pageshow",function(){apply(read());});
-  window.addEventListener("load",function(){if(document.getElementById("rd-header"))rebuild();});
+  window.addEventListener("load",function(){if(document.getElementById("sp-header"))rebuild();});
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);
   else mount();
 })();
