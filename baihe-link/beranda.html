@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head>
+<html lang="id"><head><link rel="icon" href="/52shuku-arsip/favicon.svg" type="image/svg+xml"><link rel="icon" href="/52shuku-arsip/favicon-32x32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/52shuku-arsip/apple-touch-icon.png">
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="offline-backup-page" content="1b9bc2f4-5baf-4dfe-8377-6f6f5af3fe11"><title>Favorit Saya · Baihe Link</title><style>html,body{margin:0;padding:0}</style></head><body><div id="root"></div>
 <script>window.__cursorCanvas={state:new Map([['assets',{}]])};</script>
 <script>
@@ -189,11 +189,11 @@ const PALETTE = [
   { bg: "#0b6f6a", fg: "#ffffff", spine: "#074f4b", accent: "#ffd2ca" },
   { bg: "#0f9d94", fg: "#ffffff", spine: "#0b6f6a", accent: "#ffe9e4" },
   { bg: "#5cc8bf", fg: "#0a3f3c", spine: "#3aa79f", accent: "#ffffff" },
-  { bg: "#e2554a", fg: "#ffffff", spine: "#b33d34", accent: "#d9f5f1" },
-  { bg: "#ff7a6b", fg: "#ffffff", spine: "#e2554a", accent: "#ffffff" },
+  { bg: "#e2554a", fg: "#2b0a08", spine: "#b33d34", accent: "#d9f5f1" },
+  { bg: "#ff7a6b", fg: "#2b0a08", spine: "#e2554a", accent: "#ffffff" },
   { bg: "#ffa99d", fg: "#6e241d", spine: "#f08a7d", accent: "#ffffff" },
   { bg: "#14857e", fg: "#ffffff", spine: "#0b5f5a", accent: "#ffd2ca" },
-  { bg: "#f26a5c", fg: "#ffffff", spine: "#cf4f43", accent: "#d9f5f1" },
+  { bg: "#f26a5c", fg: "#2b0a08", spine: "#cf4f43", accent: "#d9f5f1" },
   { bg: "#0d7d77", fg: "#ffffff", spine: "#085550", accent: "#ffe9e4" }
 ];
 function hash(s) {
@@ -1161,7 +1161,7 @@ function Home() {
       columnNumber: 7
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "fv-toc", children: shelves.map((x, i) => x.url ? /* @__PURE__ */ jsxDEV("a", { href: x.url, target: "_top", children: [
-      /* @__PURE__ */ jsxDEV("span", { className: "fv-tocn", style: { background: i % 2 ? CORAL : TEAL }, children: x.title }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("span", { className: "fv-tocn", style: { background: i % 2 ? CORAL : TEAL, color: i % 2 ? "#2b0a08" : "#ffffff" }, children: x.title }, void 0, false, {
         fileName: "source.canvas.tsx",
         lineNumber: 350,
         columnNumber: 55
@@ -1176,7 +1176,7 @@ function Home() {
       lineNumber: 350,
       columnNumber: 13
     }, this) : /* @__PURE__ */ jsxDEV("span", { children: [
-      /* @__PURE__ */ jsxDEV("span", { className: "fv-tocn", style: { background: i % 2 ? CORAL : TEAL }, children: x.title }, void 0, false, {
+      /* @__PURE__ */ jsxDEV("span", { className: "fv-tocn", style: { background: i % 2 ? CORAL : TEAL, color: i % 2 ? "#2b0a08" : "#ffffff" }, children: x.title }, void 0, false, {
         fileName: "source.canvas.tsx",
         lineNumber: 351,
         columnNumber: 31
@@ -1232,7 +1232,7 @@ const CSS = [
   ".fv-navlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:0 10px 10px}",
   ".fv-navitem{display:flex;flex-direction:column;gap:1px;padding:7px 10px;border:1.5px solid #ffdcd6;border-radius:12px;text-decoration:none;color:" + INK + ";font-size:12.5px;font-weight:800;background:#fff8f6}",
   ".fv-navitem small{font-weight:600;font-size:11px;color:#5b7371}",
-  ".fv-navitem.cur{background:" + CORAL + ";color:#ffffff;border-color:" + CORAL + "}",
+  ".fv-navitem.cur{background:" + CORAL + ";color:#2b0a08;border-color:" + CORAL + "}",
   ".fv-navitem.cur small{color:#fff1ee}",
   ".fv-tools{display:flex;flex-direction:column;gap:8px;border:2px solid #ffd2ca;border-radius:18px;background:#ffffff;padding:10px;box-shadow:0 4px 12px rgba(226,85,74,0.10)}",
   ".fv-search{width:100%;box-sizing:border-box;border:2px solid " + CORAL + ";border-radius:12px;padding:10px 12px;font-size:15px;font-family:inherit;color:" + INK + ";background:#fff8f6;outline:none}",
@@ -1246,7 +1246,7 @@ const CSS = [
   ".fv-cover{position:relative;width:100%;aspect-ratio:2/3;border-radius:5px 11px 11px 5px;overflow:hidden;box-shadow:3px 4px 9px rgba(15,60,58,0.28),inset 0 0 0 1px rgba(255,255,255,0.18);display:flex;flex-direction:column;justify-content:center;padding:24px 8px 26px 16px;box-sizing:border-box}",
   ".fv-cover.big{padding:28px 10px 30px 18px}",
   ".fv-spine{position:absolute;left:0;top:0;bottom:0;width:9px;box-shadow:inset -2px 0 0 rgba(255,255,255,0.22),inset 2px 0 0 rgba(0,0,0,0.12)}",
-  ".fv-ribbon{position:absolute;left:13px;top:0;width:18px;height:26px;background:" + CORAL + ";color:#ffffff;font-size:10px;line-height:22px;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-shadow:0 1px 2px rgba(0,0,0,0.2)}",
+  ".fv-ribbon{position:absolute;left:13px;top:0;width:18px;height:26px;background:" + CORAL + ";color:#2b0a08;font-size:10px;line-height:22px;text-align:center;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-shadow:0 1px 2px rgba(0,0,0,0.2)}",
   ".fv-shine{position:absolute;right:-30%;top:-20%;width:70%;height:60%;border-radius:50%;background:rgba(255,255,255,0.10);pointer-events:none}",
   ".fv-ct{position:relative;font-family:" + DISPLAY + ";font-weight:900;line-height:1.18;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 1px rgba(0,0,0,0.12)}",
   ".fv-ca{position:absolute;left:16px;right:8px;bottom:7px;font-size:10px;font-weight:700;opacity:0.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-top:1.5px solid;padding-top:3px}",
@@ -1287,7 +1287,7 @@ const CSS = [
   ".fv-pg{font-weight:900;color:" + TEAL_D + ";white-space:nowrap}",
   ".fv-sat{flex:1;color:#5b7371;font-weight:600;font-size:12px}",
   ".fv-sgo{color:" + CORAL_D + ";font-weight:900}",
-  ".fv-open{display:block;text-align:center;padding:12px 14px;border-radius:14px;background:" + CORAL + ";color:#ffffff;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 3px 8px rgba(226,85,74,0.35)}",
+  ".fv-open{display:block;text-align:center;padding:12px 14px;border-radius:14px;background:" + CORAL + ";color:#2b0a08;font-size:15px;font-weight:900;text-decoration:none;box-shadow:0 3px 8px rgba(226,85,74,0.35)}",
   ".fv-open2{display:block;text-align:center;padding:9px 14px;border-radius:14px;border:2px solid " + TEAL + ";color:" + TEAL_D + ";font-size:13.5px;font-weight:800;text-decoration:none;background:#ffffff}",
   ".fv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}",
   ".fv-stat{border:2px solid #ffd2ca;border-radius:18px;background:#ffffff;box-shadow:0 4px 10px rgba(226,85,74,0.10);text-align:center;padding:9px 4px}",
