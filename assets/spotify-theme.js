@@ -4,7 +4,7 @@
   var html = document.documentElement;
   var current = document.currentScript;
   var base = current ? new URL("../", current.src) : new URL("./", location.href);
-  var theme = "dark";
+  var theme = "light";
   var generated = document.createElement("style");
   generated.id = "spotify-generated-theme";
   var manual = null;
@@ -12,7 +12,7 @@
   var adopted=null, manualAdopted=null;
 
   function read() {
-    try { return localStorage.getItem(KEY) === "light" ? "light" : "dark"; }
+    try { return localStorage.getItem(KEY) === "dark" ? "dark" : "light"; }
     catch (e) { return theme; }
   }
   function svg(paths) {
@@ -22,7 +22,7 @@
   var sun = svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>');
 
   function apply(value) {
-    theme = value === "light" ? "light" : "dark";
+    theme = value === "dark" ? "dark" : "light";
     html.setAttribute("data-sp-theme", theme);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) {
