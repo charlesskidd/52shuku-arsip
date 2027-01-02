@@ -418,3 +418,66 @@ html[data-sp-theme] body #root :is(.dp-tool,.gy-tool,.bk-more){border-radius:10p
 html[data-sp-theme] body #root .bk-tile{border-radius:14px!important}
 html[data-sp-theme] body #root :is([class$="-chip"],[class$="-tag"]){border-radius:100px!important;font-weight:700!important}
 html[data-sp-theme] body #root :is(.ra-btn,[class$="-btn"]){border-radius:12px!important}
+
+
+/* ===== Perbaikan footer dan header lengket (fix2) ===== */
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] {
+ --fx-link:#128C3E;--fx-tint:#E5F5EB;
+ --p-primary:#128C3E;
+ box-sizing:border-box!important;display:block!important;
+ width:calc(100% - 24px)!important;max-width:960px!important;
+ margin:24px auto 18px!important;padding:16px 16px 14px!important;
+ background:#FFFFFF!important;color:#6B6B6B!important;
+ border:1px solid #E3E7E4!important;border-left:4px solid #1DB954!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+html[data-sp-theme="dark"] body footer.dp-xfoot[data-dp-xfoot] {
+ --fx-link:#1ED760;--fx-tint:#193523;--p-primary:#1ED760;
+ background:#181818!important;color:#B3B3B3!important;
+ border-color:#2E2E2E!important;border-left-color:#1DB954!important;
+}
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links { display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:2px 16px!important;max-width:none!important; }
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a,
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > span,
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a:visited,
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a:hover,
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a:focus-visible {
+ background:transparent!important;color:var(--fx-link)!important;border:0!important;
+ padding:3px 0!important;min-height:32px!important;border-radius:0!important;
+ box-shadow:none!important;font-weight:600!important;white-space:normal!important;
+}
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a:hover,
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a:focus-visible { text-decoration:underline!important;text-decoration-color:var(--fx-link)!important;text-underline-offset:3px!important; }
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a:not(:hover) { text-decoration:none!important; }
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > [aria-current="page"] { color:var(--fx-link)!important;font-weight:800!important; }
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > a span,
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > span span,
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links svg {
+ color:inherit!important;background:transparent!important;padding:0!important;min-height:0!important;box-shadow:none!important;
+}
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-links > [aria-current="page"] > span {
+ color:var(--fx-link)!important;font-weight:800!important;
+ box-shadow:inset 0 -2px 0 var(--fx-link)!important;
+}
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-rule { display:block!important;width:100%!important;height:1px!important;margin:12px auto 10px!important;background:var(--fx-tint)!important; }
+html[data-sp-theme] body footer.dp-xfoot[data-dp-xfoot] .dp-xfoot-note { margin:0!important;color:inherit!important; }
+
+html[data-sp-theme] body #sp-header {
+ background:#FFFFFF!important;opacity:1!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ z-index:1000!important;isolation:isolate!important;
+}
+html[data-sp-theme="dark"] body #sp-header { background:#121212!important; }
+
+html[data-sp-theme] body #root .dp-search {
+ position:sticky!important;top:calc(var(--sp-header, 89px) - 1px)!important;
+ background:#FFFFFF!important;opacity:1!important;
+ isolation:isolate!important;--fix-search-bg:#FFFFFF;
+ border-radius:0!important;
+}
+html[data-sp-theme="dark"] body #root .dp-search { background:#121212!important;--fix-search-bg:#121212; }
+
+html[data-sp-theme] body #root .dp-search {
+ box-shadow:0 0 0 100vmax var(--fix-search-bg)!important;
+ clip-path:inset(0 -100vmax 0 -100vmax)!important;
+}
