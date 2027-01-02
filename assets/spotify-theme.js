@@ -248,10 +248,10 @@
     var rel=path.indexOf(base.pathname)===0 ? path.slice(base.pathname.length) : "";
     var isHome=!rel || rel==="index.html";
     var links=[
-      ["index.html","Semua koleksi",isHome],
-      ["52shuku/beranda.html","Katalog 52shuku",rel.indexOf("52shuku/")===0 && rel!=="52shuku/cari-novel-mirip.html"],
-      ["baihe-link/beranda.html","Favorit Baihe Link",rel.indexOf("baihe-link/")===0],
-      ["52shuku/cari-novel-mirip.html","Novel mirip",rel==="52shuku/cari-novel-mirip.html"]
+      ["index.html","Semua",isHome],
+      ["52shuku/beranda.html","Katalog",rel.indexOf("52shuku/")===0 && rel!=="52shuku/cari-novel-mirip.html"],
+      ["baihe-link/beranda.html","Favorit",rel.indexOf("baihe-link/")===0],
+      ["52shuku/cari-novel-mirip.html","Mirip",rel==="52shuku/cari-novel-mirip.html"]
     ];
     var header=document.createElement("header");
     header.id="sp-header";
@@ -262,7 +262,7 @@
           '<span>52shuku <b>Arsip</b></span></a>'+
         '<form class="sp-search" role="search" id="sp-form">'+
           '<input id="sp-query" type="search" placeholder="Cari" aria-label="Cari di halaman ini" autocomplete="off">'+
-          '<button type="submit" aria-label="Cari" title="Cari">'+svg('<circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/>')+'</button>'+
+          '<button type="submit" aria-label="Cari" title="Cari">Cari</button>'+
         '</form>'+
         '<a class="sp-home" href="'+new URL("index.html",base).href+'" aria-label="Beranda" title="Beranda">'+svg('<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>')+'</a>'+
         '<button type="button" id="sp-toggle" aria-label="Aktifkan mode gelap"></button>'+
